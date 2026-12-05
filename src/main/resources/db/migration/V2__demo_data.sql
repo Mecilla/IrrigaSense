@@ -1,0 +1,10 @@
+INSERT INTO users(email, password_hash, role) VALUES ('admin@example.com', '$2b$10$bMEaUieHIhgwx0bnwVzir.BkriIJpOjU2CPtQKvoCMsbiyj8hjExu', 'ADMIN');
+INSERT INTO users(email, password_hash, role) VALUES ('farmer@example.com', '$2b$10$FholTbQpSUcGHi6u2DHIqO3hokz5XLlGtnXBmT5N8GntirLfv/Fi6', 'USER');
+INSERT INTO users(email, password_hash, role) VALUES ('other@example.com', '$2b$10$aYYNB5gotahihVMYfPm.3ukCyjwOvSPKRxuRIsO49yldF0/cuFuwu', 'USER');
+INSERT INTO farms(owner_id, name, location) VALUES ((SELECT id FROM users WHERE email='farmer@example.com'), 'Demo Farm', 'Budapest');
+INSERT INTO farms(owner_id, name, location) VALUES ((SELECT id FROM users WHERE email='other@example.com'), 'Other Farm', 'Pecs');
+INSERT INTO fields(farm_id, name, crop_type, area_m2, threshold_pct) VALUES ((SELECT id FROM farms WHERE name='Demo Farm'), 'Tomato Field', 'Tomato', 250, 35);
+INSERT INTO fields(farm_id, name, crop_type, area_m2, threshold_pct) VALUES ((SELECT id FROM farms WHERE name='Other Farm'), 'Wheat Field', 'Wheat', 500, 30);
+INSERT INTO sensors(field_id, code, active) VALUES ((SELECT id FROM fields WHERE name='Tomato Field'), 'DEMO-01', TRUE);
+INSERT INTO readings(sensor_id, moisture_pct, recorded_at) VALUES ((SELECT id FROM sensors WHERE code='DEMO-01'), 25, '2026-12-01 10:00:00+00');
+INSERT INTO irrigation_events(field_id, started_at, duration_min, status) VALUES ((SELECT id FROM fields WHERE name='Tomato Field'), '2026-12-01 11:00:00+00', 15, 'COMPLETED');
