@@ -117,7 +117,4 @@ password hashes are not returned to clients.
 
 ## AI usage disclosure
 
-ChatGPT was used to help design the data model, generate the initial Java
-implementation, suggest tests, troubleshoot setup and draft documentation.
-The student is responsible for reviewing, running and understanding the code
-and explaining both the implementation and AI-assisted workflow during the demo.
+ChatGPT was used to assist with project design, initial code generation, testing, troubleshooting, and documentation. I configured the development environment, built and ran the application locally, and manually verified the API functionality, including CRUD operations, pagination, authorization, irrigation recommendations, and PDF generation.
